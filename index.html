@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitCoach — Personal Trainer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ── Session Active Banner ── -->
+<div class="session-banner" id="session-banner">
+  <div class="sb-left">🔥 Workout in progress</div>
+  <div class="sb-timer" id="session-time">00:00</div>
+</div>
+
+<!-- ── Nav ── -->
+<nav>
+  <div class="nav-brand">FitCoach 🏋️</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" data-view="trainer">🤖 Trainer</button>
+    <button class="nav-tab" data-view="schedule">📅 Schedule</button>
+    <button class="nav-tab" data-view="workout">💪 Workout</button>
+    <button class="nav-tab" data-view="insights">📊 Insights</button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     TRAINER VIEW
+══════════════════════════════════════════ -->
+<div class="view active" id="trainer-view">
+
+  <div class="trainer-hero">
+    <div class="trainer-avatar">🏋️</div>
+    <div class="trainer-bubble">
+      <div class="trainer-name">Coach Alex</div>
+      <span id="trainer-message">Loading...</span>
+    </div>
+  </div>
+
+  <p class="text-muted mb" id="today-suggestion" style="margin-bottom:0.75rem;" class="hidden"></p>
+
+  <p class="section-title">Choose your workout</p>
+  <div class="workout-grid" id="workout-picker"></div>
+
+  <!-- Pre-workout insight -->
+  <div class="insight-card hidden" id="pre-insight">
+    <h3>Loading tip...</h3>
+  </div>
+
+  <div class="mt flex gap-sm">
+    <button class="btn btn-primary" id="start-btn" onclick="startWorkout()" disabled>
+      ▶ Start Workout
+    </button>
+    <button class="btn btn-secondary" onclick="showView('schedule')">
+      📅 View Schedule
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCHEDULE VIEW
+══════════════════════════════════════════ -->
+<div class="view" id="schedule-view">
+  <p class="section-title">This Week</p>
+  <div class="week-grid" id="week-grid"></div>
+
+  <div class="workout-history">
+    <div class="history-header">Recent Workouts</div>
+    <div id="history-list"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     WORKOUT DETAIL VIEW
+══════════════════════════════════════════ -->
+<div class="view" id="workout-view">
+  <div id="workout-detail-container">
+    <div class="trainer-hero">
+      <div class="trainer-avatar">🏋️</div>
+      <div class="trainer-bubble">
+        <div class="trainer-name">Coach Alex</div>
+        Start a workout from the Trainer tab to see your session here!
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     INSIGHTS VIEW
+══════════════════════════════════════════ -->
+<div class="view" id="insights-view">
+  <!-- populated dynamically -->
+</div>
+
+<!-- ══════════════════════════════════════════
+     REST TIMER OVERLAY
+══════════════════════════════════════════ -->
+<div class="rest-overlay" id="rest-overlay">
+  <div class="rest-title" id="rest-ex-name">Rest</div>
+  <div class="rest-subtitle">Take a breath. You earned it.</div>
+
+  <div class="rest-circle" id="rest-circle">
+    <div class="rest-inner">
+      <div class="rest-seconds" id="rest-seconds">0</div>
+      <div class="rest-label">seconds</div>
+    </div>
+  </div>
+
+  <div class="flex gap-sm">
+    <button class="btn btn-secondary" onclick="dismissRest()">Skip Rest</button>
+    <button class="btn btn-primary" onclick="dismissRest()">Next Set ▶</button>
+  </div>
+</div>
+
+<script src="js/workouts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
