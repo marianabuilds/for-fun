@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrailConquest</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --green: #2d7a3a;
+      --green-light: #4caf50;
+      --green-dark: #1b5e20;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --bg: #0f1a0f;
+      --surface: #1a2e1a;
+      --surface2: #243824;
+      --text: #e8f5e9;
+      --muted: #81a882;
+      --border: #2e4a2e;
+      --gold: #fbbf24;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--green-light); }
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 4px;
+    }
+    .nav-tab {
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .nav-tab.active {
+      background: var(--green);
+      color: white;
+    }
+    .nav-avatar {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-light), var(--amber));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.8rem;
+    }
+
+    /* PAGES */
+    .page { display: none; padding: 20px; max-width: 480px; margin: 0 auto; }
+    .page.active { display: block; }
+
+    /* SECTION HEADER */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .section-link {
+      font-size: 0.78rem;
+      color: var(--green-light);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* HERO BANNER */
+    .hero {
+      background: linear-gradient(135deg, var(--green-dark) 0%, #2e5e1a 100%);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      border: 1px solid var(--green);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -30px; right: -30px;
+      width: 120px; height: 120px;
+      background: radial-gradient(circle, rgba(76,175,80,0.2), transparent 70%);
+    }
+    .hero-tag {
+      background: var(--amber);
+      color: #000;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+    .hero h2 { font-size: 1.35rem; font-weight: 800; margin-bottom: 6px; }
+    .hero p { font-size: 0.85rem; color: #a5d6a7; margin-bottom: 14px; line-height: 1.5; }
+    .hero-meta {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .hero-stat { font-size: 0.78rem; color: #c8e6c9; }
+    .hero-stat strong { color: white; display: block; font-size: 1.1rem; }
+    .btn {
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .btn-primary { background: var(--green-light); color: white; }
+    .btn-primary:hover { background: #43a047; }
+    .btn-outline {
+      background: transparent;
+      color: var(--green-light);
+      border: 1.5px solid var(--green-light);
+    }
+    .btn-amber { background: var(--amber); color: #000; }
+    .btn-sm { padding: 6px 14px; font-size: 0.8rem; border-radius: 8px; }
+
+    /* TEAM CARD */
+    .team-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: border-color 0.18s;
+    }
+    .team-card:hover { border-color: var(--green-light); }
+    .team-card.active-team { border-color: var(--green-light); background: var(--surface2); }
+    .team-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .team-info { flex: 1; min-width: 0; }
+    .team-name { font-weight: 700; font-size: 0.95rem; }
+    .team-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .team-xp {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-align: right;
+    }
+    .team-xp span { display: block; font-size: 0.68rem; color: var(--muted); font-weight: 400; }
+
+    /* TRAIL CARD */
+    .trail-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .trail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+    .trail-name { font-weight: 700; font-size: 0.95rem; }
+    .trail-difficulty {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-weight: 700;
+    }
+    .diff-easy { background: rgba(76,175,80,0.2); color: var(--green-light); }
+    .diff-med { background: rgba(245,158,11,0.2); color: var(--amber); }
+    .diff-hard { background: rgba(239,68,68,0.2); color: var(--red); }
+    .trail-stats {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+    .trail-stat { font-size: 0.78rem; color: var(--muted); }
+    .trail-stat strong { color: var(--text); }
+    .progress-bar {
+      background: var(--border);
+      border-radius: 6px;
+      height: 6px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 6px;
+      transition: width 0.4s;
+    }
+    .trail-teams {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .team-avatars { display: flex; gap: -4px; }
+    .mini-avatar {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem;
+      margin-right: -4px;
+    }
+    .conquest-badge {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .conquered { background: rgba(76,175,80,0.15); color: var(--green-light); }
+    .contested { background: rgba(239,68,68,0.15); color: var(--red); }
+    .open { background: rgba(59,130,246,0.15); color: var(--blue); }
+
+    /* CHALLENGE CARD */
+    .challenge-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .challenge-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .challenge-info { flex: 1; }
+    .challenge-name { font-weight: 700; font-size: 0.88rem; margin-bottom: 3px; }
+    .challenge-desc { font-size: 0.76rem; color: var(--muted); line-height: 1.4; margin-bottom: 8px; }
+    .challenge-reward {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+    }
+    .reward-chip {
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.7rem;
+    }
+    .reward-xp { background: rgba(251,191,36,0.15); color: var(--gold); }
+    .reward-badge { background: rgba(59,130,246,0.15); color: var(--blue); }
+    .reward-real { background: rgba(76,175,80,0.15); color: var(--green-light); }
+
+    /* LEADERBOARD */
+    .leaderboard-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .leaderboard-row.top1 { border-color: var(--gold); background: rgba(251,191,36,0.05); }
+    .leaderboard-row.top2 { border-color: #94a3b8; background: rgba(148,163,184,0.05); }
+    .leaderboard-row.top3 { border-color: #b45309; background: rgba(180,83,9,0.05); }
+    .rank { font-size: 1rem; width: 24px; text-align: center; font-weight: 800; }
+    .lb-team { flex: 1; }
+    .lb-name { font-weight: 700; font-size: 0.9rem; }
+    .lb-members { font-size: 0.74rem; color: var(--muted); }
+    .lb-score { text-align: right; }
+    .lb-xp { font-size: 1rem; font-weight: 800; color: var(--gold); }
+    .lb-trails { font-size: 0.72rem; color: var(--muted); }
+
+    /* REWARD CARD */
+    .reward-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .reward-img {
+      width: 56px; height: 56px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+    .reward-info { flex: 1; }
+    .reward-name { font-weight: 700; font-size: 0.9rem; margin-bottom: 2px; }
+    .reward-partner { font-size: 0.72rem; color: var(--muted); margin-bottom: 8px; }
+    .reward-cost {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cost-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .claimed { opacity: 0.5; pointer-events: none; }
+
+    /* FEED */
+    .feed-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .feed-header {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .feed-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .feed-meta { flex: 1; }
+    .feed-user { font-weight: 700; font-size: 0.85rem; }
+    .feed-time { font-size: 0.72rem; color: var(--muted); }
+    .feed-body { font-size: 0.82rem; line-height: 1.5; color: #c8e6c9; margin-bottom: 10px; }
+    .feed-image {
+      width: 100%;
+      height: 140px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--green-dark), #1b3a1b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    .feed-actions {
+      display: flex;
+      gap: 14px;
+    }
+    .feed-action {
+      font-size: 0.78rem;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.15s;
+    }
+    .feed-action:hover { color: var(--green-light); }
+
+    /* STAT PILLS */
+    .stat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-pill .val { font-size: 1.3rem; font-weight: 800; color: var(--green-light); }
+    .stat-pill .lbl { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+
+    /* MAP PLACEHOLDER */
+    .map-area {
+      background: linear-gradient(160deg, #0a1a0a 0%, #0f2a10 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .map-trail {
+      position: absolute;
+      width: 80%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--green-light), var(--amber));
+      border-radius: 2px;
+      top: 50%;
+      left: 10%;
+    }
+    .map-pin {
+      position: absolute;
+      font-size: 1.4rem;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+    .map-label {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .map-teams-live {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      gap: 4px;
+    }
+    .live-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+    .map-overlay-text {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* BADGE GRID */
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .badge-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+    .badge-item.earned { border-color: var(--gold); }
+    .badge-item.locked { opacity: 0.4; }
+    .badge-emoji { font-size: 1.6rem; display: block; margin-bottom: 4px; }
+    .badge-name { font-size: 0.62rem; color: var(--muted); }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--green);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0;
+      transition: all 0.3s;
+      z-index: 999;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* BOTTOM NAV */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      padding: 8px 0 12px;
+      z-index: 100;
+    }
+    .bottom-nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .bn-icon { font-size: 1.3rem; }
+    .bn-label { font-size: 0.6rem; color: var(--muted); font-weight: 600; }
+    .bottom-nav-item.active .bn-label { color: var(--green-light); }
+    .bottom-nav-item.active .bn-icon { filter: hue-rotate(0deg); }
+
+    /* TEAM STATUS BAR */
+    .my-team-bar {
+      background: var(--surface2);
+      border: 1px solid var(--green);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .my-team-bar .team-icon { width: 36px; height: 36px; font-size: 1.1rem; border-radius: 9px; }
+    .mta-info { flex: 1; }
+    .mta-name { font-weight: 700; font-size: 0.85rem; }
+    .mta-rank { font-size: 0.72rem; color: var(--muted); }
+    .mta-xp { font-weight: 800; color: var(--gold); font-size: 0.88rem; }
+
+    .spacer { height: 80px; }
+
+    /* SCROLL HIDE */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Trail<span>Conquest</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchPage('home')">Home</button>
+    <button class="nav-tab" onclick="switchPage('trails')">Trails</button>
+    <button class="nav-tab" onclick="switchPage('teams')">Teams</button>
+  </div>
+  <div class="nav-avatar">MR</div>
+</nav>
+
+<!-- ============ HOME ============ -->
+<div class="page active" id="page-home">
+
+  <div style="height:16px"></div>
+
+  <!-- Hero active challenge -->
+  <div class="hero">
+    <div class="hero-tag">⚔️ LIVE BATTLE</div>
+    <h2>Summit Showdown</h2>
+    <p>Race your team to conquer 3 mountain trails before rivals do. First to all checkpoints wins the territory.</p>
+    <div class="hero-meta">
+      <div class="hero-stat"><strong>4</strong>Teams competing</div>
+      <div class="hero-stat"><strong>6h 24m</strong>Time left</div>
+      <div class="hero-stat"><strong>2/3</strong>Trails taken</div>
+    </div>
+    <button class="btn btn-amber" onclick="toast('Joining active battle...')">Join Battle ⚔️</button>
+  </div>
+
+  <!-- My team bar -->
+  <div class="my-team-bar">
+    <div class="team-icon" style="background: rgba(76,175,80,0.2)">🦅</div>
+    <div class="mta-info">
+      <div class="mta-name">Eagle Squad</div>
+      <div class="mta-rank">Rank #2 this week · 5 members</div>
+    </div>
+    <div class="mta-xp">4,820 XP</div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stat-row">
+    <div class="stat-pill"><div class="val">12</div><div class="lbl">Trails Conquered</div></div>
+    <div class="stat-pill"><div class="val">3</div><div class="lbl">Active Battles</div></div>
+    <div class="stat-pill"><div class="val">$48</div><div class="lbl">Rewards Earned</div></div>
+  </div>
+
+  <!-- Live map -->
+  <div class="section-header">
+    <div class="section-title">Live Trail Map</div>
+    <div class="section-link">Full Map →</div>
+  </div>
+  <div class="map-area">
+    <div class="map-trail"></div>
+    <div class="map-pin" style="left:14%; top:42%">📍</div>
+    <div class="map-pin" style="left:42%; top:35%">🦅</div>
+    <div class="map-pin" style="left:65%; top:48%">🐺</div>
+    <div class="map-pin" style="left:83%; top:40%">🏁</div>
+    <div class="map-teams-live">
+      <div class="live-dot" style="background:var(--green-light)"></div>
+      <span style="font-size:0.7rem; color:var(--muted)">4 teams live</span>
+    </div>
+    <div class="map-label">📍 Pine Ridge Trail · Contested</div>
+  </div>
+
+  <!-- Daily challenges -->
+  <div class="section-header">
+    <div class="section-title">Today's Challenges</div>
+    <div class="section-link">All →</div>
+  </div>
+
+  <div class="challenge-card">
+    <div class="challenge-icon" style="background:rgba(76,175,80,0.15)">🏔️</div>
+    <div class="challenge-info">
+      <div class="challenge-name">Summit Sprint</div>
+      <div class="challenge-desc">Reach the summit checkpoint within 2 hours as a team.</div>
+      <div class="challenge-reward">
+        <span class="reward-chip reward-xp">+500 XP</span>
+        <span class="reward-chip reward-real">$10 REI Gift Card</span>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-sm" onclick="toast('Challenge accepted!')">Go</button>
+  </div>
+
+  <div class="challenge-card">
+    <div class="challenge-icon" style="background:rgba(251,191,36,0.15)">📸</div>
+    <div class="challenge-info">
+      <div class="challenge-name">Photo Proof</div>
+      <div class="challenge-desc">Snap the hidden marker at mile 4.2 — all 5 members in frame.</div>
+      <div class="challenge-reward">
+        <span class="reward-chip reward-xp">+200 XP</span>
+        <span class="reward-chip reward-badge">Trail Scout Badge</span>
+      </div>
+    </div>
+    <button class="btn btn-outline btn-sm" onclick="toast('Upload challenge photo')">Upload</button>
+  </div>
+
+  <div class="challenge-card">
+    <div class="challenge-icon" style="background:rgba(239,68,68,0.15)">⚡</div>
+    <div class="challenge-info">
+      <div class="challenge-name">Speed Blitz</div>
+      <div class="challenge-desc">Beat the current trail record by 10 mins or more.</div>
+      <div class="challenge-reward">
+        <span class="reward-chip reward-xp">+800 XP</span>
+        <span class="reward-chip reward-badge">Speed Demon Badge</span>
+        <span class="reward-chip reward-real">$25 Patagonia</span>
+      </div>
+    </div>
+    <button class="btn btn-outline btn-sm" onclick="toast('Speed challenge locked in!')">Start</button>
+  </div>
+
+  <div class="spacer"></div>
+</div>
+
+<!-- ============ TRAILS ============ -->
+<div class="page" id="page-trails">
+  <div style="height:16px"></div>
+
+  <div class="section-header">
+    <div class="section-title">Active Conquests</div>
+    <div class="section-link">Filter ▾</div>
+  </div>
+
+  <div class="trail-card">
+    <div class="trail-header">
+      <div>
+        <div class="trail-name">Pine Ridge Loop</div>
+        <div style="font-size:0.74rem; color:var(--muted); margin-top:2px">Sonoma County, CA</div>
+      </div>
+      <span class="trail-difficulty diff-med">MEDIUM</span>
+    </div>
+    <div class="trail-stats">
+      <div class="trail-stat"><strong>7.2 mi</strong> Distance</div>
+      <div class="trail-stat"><strong>1,200 ft</strong> Gain</div>
+      <div class="trail-stat"><strong>4 teams</strong> Active</div>
+    </div>
+    <div style="font-size:0.72rem; color:var(--muted); margin-bottom:4px">Eagle Squad — 76% conquered</div>
+    <div class="progress-bar"><div class="progress-fill" style="width:76%; background:var(--green-light)"></div></div>
+    <div class="trail-teams">
+      <div style="display:flex; gap:4px; align-items:center">
+        <div class="mini-avatar" style="background:rgba(76,175,80,0.3)">🦅</div>
+        <div class="mini-avatar" style="background:rgba(239,68,68,0.3)">🐺</div>
+        <div class="mini-avatar" style="background:rgba(59,130,246,0.3)">🦁</div>
+        <span style="font-size:0.72rem; color:var(--muted); margin-left:6px">+1 more</span>
+      </div>
+      <span class="conquest-badge contested">⚔️ Contested</span>
+    </div>
+  </div>
+
+  <div class="trail-card">
+    <div class="trail-header">
+      <div>
+        <div class="trail-name">Eagle Peak Summit</div>
+        <div style="font-size:0.74rem; color:var(--muted); margin-top:2px">Mount Tamalpais, CA</div>
+      </div>
+      <span class="trail-difficulty diff-hard">HARD</span>
+    </div>
+    <div class="trail-stats">
+      <div class="trail-stat"><strong>11.4 mi</strong> Distance</div>
+      <div class="trail-stat"><strong>2,800 ft</strong> Gain</div>
+      <div class="trail-stat"><strong>2 teams</strong> Active</div>
+    </div>
+    <div style="font-size:0.72rem; color:var(--green-light); margin-bottom:4px">Your team owns this trail ✓</div>
+    <div class="progress-bar"><div class="progress-fill" style="width:100%; background:var(--green-light)"></div></div>
+    <div class="trail-teams">
+      <div style="display:flex; gap:4px; align-items:center">
+        <div class="mini-avatar" style="background:rgba(76,175,80,0.3)">🦅</div>
+        <div class="mini-avatar" style="background:rgba(239,68,68,0.3)">🐺</div>
+      </div>
+      <span class="conquest-badge conquered">🏆 Conquered</span>
+    </div>
+  </div>
+
+  <div class="trail-card">
+    <div class="trail-header">
+      <div>
+        <div class="trail-name">Valley Meadow Path</div>
+        <div style="font-size:0.74rem; color:var(--muted); margin-top:2px">Point Reyes, CA</div>
+      </div>
+      <span class="trail-difficulty diff-easy">EASY</span>
+    </div>
+    <div class="trail-stats">
+      <div class="trail-stat"><strong>4.1 mi</strong> Distance</div>
+      <div class="trail-stat"><strong>340 ft</strong> Gain</div>
+      <div class="trail-stat"><strong>0 teams</strong> Active</div>
+    </div>
+    <div style="font-size:0.72rem; color:var(--muted); margin-bottom:4px">Unclaimed — first team wins +1,000 XP</div>
+    <div class="progress-bar"><div class="progress-fill" style="width:0%; background:var(--blue)"></div></div>
+    <div class="trail-teams">
+      <span style="font-size:0.74rem; color:var(--muted)">No teams yet</span>
+      <span class="conquest-badge open">🌿 Open</span>
+    </div>
+  </div>
+
+  <div class="trail-card">
+    <div class="trail-header">
+      <div>
+        <div class="trail-name">Ridgeline Traverse</div>
+        <div style="font-size:0.74rem; color:var(--muted); margin-top:2px">Marin Headlands, CA</div>
+      </div>
+      <span class="trail-difficulty diff-hard">HARD</span>
+    </div>
+    <div class="trail-stats">
+      <div class="trail-stat"><strong>14.8 mi</strong> Distance</div>
+      <div class="trail-stat"><strong>3,600 ft</strong> Gain</div>
+      <div class="trail-stat"><strong>3 teams</strong> Active</div>
+    </div>
+    <div style="font-size:0.72rem; color:var(--muted); margin-bottom:4px">Wolf Pack leading — 58%</div>
+    <div class="progress-bar"><div class="progress-fill" style="width:58%; background:var(--red)"></div></div>
+    <div class="trail-teams">
+      <div style="display:flex; gap:4px; align-items:center">
+        <div class="mini-avatar" style="background:rgba(239,68,68,0.3)">🐺</div>
+        <div class="mini-avatar" style="background:rgba(76,175,80,0.3)">🦅</div>
+        <div class="mini-avatar" style="background:rgba(251,191,36,0.3)">🦁</div>
+      </div>
+      <span class="conquest-badge contested">⚔️ Contested</span>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+</div>
+
+<!-- ============ TEAMS ============ -->
+<div class="page" id="page-teams">
+  <div style="height:16px"></div>
+
+  <!-- Leaderboard -->
+  <div class="section-header">
+    <div class="section-title">Weekly Leaderboard</div>
+    <div class="section-link">All Time →</div>
+  </div>
+
+  <div class="leaderboard-row top1">
+    <div class="rank">🥇</div>
+    <div class="lb-team">
+      <div class="lb-name">🐺 Wolf Pack</div>
+      <div class="lb-members">6 members · 5 trails</div>
+    </div>
+    <div class="lb-score">
+      <div class="lb-xp">6,240 XP</div>
+      <div class="lb-trails">15 summits</div>
+    </div>
+  </div>
+
+  <div class="leaderboard-row top2">
+    <div class="rank">🥈</div>
+    <div class="lb-team">
+      <div class="lb-name">🦅 Eagle Squad <span style="font-size:0.65rem; color:var(--green-light)">(YOU)</span></div>
+      <div class="lb-members">5 members · 4 trails</div>
+    </div>
+    <div class="lb-score">
+      <div class="lb-xp">4,820 XP</div>
+      <div class="lb-trails">12 summits</div>
+    </div>
+  </div>
+
+  <div class="leaderboard-row top3">
+    <div class="rank">🥉</div>
+    <div class="lb-team">
+      <div class="lb-name">🦁 Lion Crew</div>
+      <div class="lb-members">4 members · 3 trails</div>
+    </div>
+    <div class="lb-score">
+      <div class="lb-xp">3,550 XP</div>
+      <div class="lb-trails">9 summits</div>
+    </div>
+  </div>
+
+  <div class="leaderboard-row">
+    <div class="rank" style="color:var(--muted)">4</div>
+    <div class="lb-team">
+      <div class="lb-name">🐻 Bear Force</div>
+      <div class="lb-members">5 members · 2 trails</div>
+    </div>
+    <div class="lb-score">
+      <div class="lb-xp">2,100 XP</div>
+      <div class="lb-trails">6 summits</div>
+    </div>
+  </div>
+
+  <div class="leaderboard-row">
+    <div class="rank" style="color:var(--muted)">5</div>
+    <div class="lb-team">
+      <div class="lb-name">🦊 Fox Runners</div>
+      <div class="lb-members">3 members · 1 trail</div>
+    </div>
+    <div class="lb-score">
+      <div class="lb-xp">980 XP</div>
+      <div class="lb-trails">3 summits</div>
+    </div>
+  </div>
+
+  <div style="height:16px"></div>
+
+  <!-- Badges -->
+  <div class="section-header">
+    <div class="section-title">Your Badges</div>
+    <div class="section-link">View All →</div>
+  </div>
+
+  <div class="badge-grid">
+    <div class="badge-item earned"><span class="badge-emoji">🏔️</span><div class="badge-name">Summit King</div></div>
+    <div class="badge-item earned"><span class="badge-emoji">⚡</span><div class="badge-name">Speed Demon</div></div>
+    <div class="badge-item earned"><span class="badge-emoji">🌄</span><div class="badge-name">Dawn Patrol</div></div>
+    <div class="badge-item earned"><span class="badge-emoji">🤝</span><div class="badge-name">Squad Goals</div></div>
+    <div class="badge-item locked"><span class="badge-emoji">🗺️</span><div class="badge-name">Cartographer</div></div>
+    <div class="badge-item locked"><span class="badge-emoji">🦅</span><div class="badge-name">Eagle Eye</div></div>
+    <div class="badge-item locked"><span class="badge-emoji">❄️</span><div class="badge-name">Winter Warrior</div></div>
+    <div class="badge-item locked"><span class="badge-emoji">🔥</span><div class="badge-name">On Fire</div></div>
+  </div>
+
+  <!-- Real Rewards -->
+  <div class="section-header">
+    <div class="section-title">Reward Store</div>
+    <div class="section-link">4,820 XP available</div>
+  </div>
+
+  <div class="reward-card">
+    <div class="reward-img" style="background:rgba(76,175,80,0.15)">🎒</div>
+    <div class="reward-info">
+      <div class="reward-name">$25 REI Gift Card</div>
+      <div class="reward-partner">REI Co-op · Outdoor gear</div>
+      <div class="reward-cost">
+        <span class="cost-chip">⭐ 2,500 XP</span>
+        <button class="btn btn-primary btn-sm" onclick="toast('$25 REI code sent to email!')">Redeem</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="reward-card">
+    <div class="reward-img" style="background:rgba(59,130,246,0.15)">🧴</div>
+    <div class="reward-info">
+      <div class="reward-name">Free Trail Bar 6-Pack</div>
+      <div class="reward-partner">Clif Bar · Energy snacks</div>
+      <div class="reward-cost">
+        <span class="cost-chip">⭐ 1,000 XP</span>
+        <button class="btn btn-primary btn-sm" onclick="toast('Clif Bar pack claimed!')">Redeem</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="reward-card claimed">
+    <div class="reward-img" style="background:rgba(251,191,36,0.15)">👟</div>
+    <div class="reward-info">
+      <div class="reward-name">20% off Trail Shoes</div>
+      <div class="reward-partner">Salomon · Footwear</div>
+      <div class="reward-cost">
+        <span class="cost-chip">⭐ 3,000 XP</span>
+        <button class="btn btn-outline btn-sm">Claimed ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Community Feed -->
+  <div style="height:8px"></div>
+  <div class="section-header">
+    <div class="section-title">Community Feed</div>
+    <div class="section-link">Post →</div>
+  </div>
+
+  <div class="feed-item">
+    <div class="feed-header">
+      <div class="feed-avatar" style="background:rgba(76,175,80,0.2)">🦅</div>
+      <div class="feed-meta">
+        <div class="feed-user">Eagle Squad just conquered Eagle Peak!</div>
+        <div class="feed-time">2 hours ago · Marin County, CA</div>
+      </div>
+    </div>
+    <div class="feed-image">🏔️</div>
+    <div class="feed-body">Brutal 11-mile push but we took the summit from Wolf Pack. Full team made it — zero dropouts. Trail is OURS now. 🦅</div>
+    <div class="feed-actions">
+      <div class="feed-action" onclick="this.style.color='var(--green-light)'">🔥 47 fire</div>
+      <div class="feed-action" onclick="toast('Comment added!')">💬 12 comments</div>
+      <div class="feed-action" onclick="toast('Shared!')">↗ Share</div>
+    </div>
+  </div>
+
+  <div class="feed-item">
+    <div class="feed-header">
+      <div class="feed-avatar" style="background:rgba(239,68,68,0.2)">🐺</div>
+      <div class="feed-meta">
+        <div class="feed-user">Wolf Pack set new trail record</div>
+        <div class="feed-time">5 hours ago · Pine Ridge Loop</div>
+      </div>
+    </div>
+    <div class="feed-body">Pine Ridge Loop in 1h 48m — smashed the previous record by 22 minutes. Speed Demon badges unlocked for all 6. Come at us. 🐺⚡</div>
+    <div class="feed-actions">
+      <div class="feed-action">🔥 89 fire</div>
+      <div class="feed-action">💬 34 comments</div>
+      <div class="feed-action">↗ Share</div>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+</div>
+
+<!-- Bottom Nav -->
+<div class="bottom-nav">
+  <div class="bottom-nav-item active" onclick="switchPage('home'); setBottomNav(this)">
+    <div class="bn-icon">🏠</div>
+    <div class="bn-label">Home</div>
+  </div>
+  <div class="bottom-nav-item" onclick="switchPage('trails'); setBottomNav(this)">
+    <div class="bn-icon">🗺️</div>
+    <div class="bn-label">Trails</div>
+  </div>
+  <div class="bottom-nav-item" onclick="switchPage('teams'); setBottomNav(this)">
+    <div class="bn-icon">⚔️</div>
+    <div class="bn-label">Battle</div>
+  </div>
+  <div class="bottom-nav-item" onclick="toast('Profile coming soon!')">
+    <div class="bn-icon">👤</div>
+    <div class="bn-label">Profile</div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+  function switchPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    const tabs = document.querySelectorAll('.nav-tab');
+    const map = { home: 0, trails: 1, teams: 2 };
+    if (map[name] !== undefined) tabs[map[name]].classList.add('active');
+  }
+
+  function setBottomNav(el) {
+    document.querySelectorAll('.bottom-nav-item').forEach(i => i.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  let toastTimer;
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+</script>
+</body>
+</html>
